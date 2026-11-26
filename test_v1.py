@@ -1,18 +1,23 @@
-import logging
 import cocotb
 from cocotb.triggers import Timer
+import itertools
 
 @cocotb.test()
-async def test(dut):
-    logger = logging.getLogger("my_testbench")
-    dut.a.value = 1
-    dut.b.value = 0
-    await Timer(1, units="ns")
-    cocotb.log.info("a = %d", dut.a.value)
-    cocotb.log.info("b = %d", dut.b.value)
-    cocotb.log.info("y_and = %d", dut.y_and.value)
-    cocotb.log.info("y_or = %d", dut.y_or.value)
-    cocotb.log.info("y_xor = %d", dut.y_xor.value)
-    cocotb.log.info("y_not = %d", dut.y_not.value)
+async def test_alu_ops(dut):
+    for a, b, op in itertools.product([0, 1], [0, 1], range(4)):
+        dut.a.value = a
+        dut.b.value = b
+        dut.op.value = op
+        await Timer(1, "ns")
 
-    
+        if op == 0:
+            exp = a & b
+        elif op == 1:
+            exp = a | b
+        elif op == 2:
+            exp = a ^ b
+        else:
+            exp = 1 - a   # 1-bit NOT
+
+        got = int(dut.result.value)
+        assert got == exp, f"op={op} a={a} b={b}: got {got}, expected {exp}"

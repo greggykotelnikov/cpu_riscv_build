@@ -11,9 +11,11 @@ VERILOG_SOURCES += $(PWD)/or_gate.v
 VERILOG_SOURCES += $(PWD)/xor_gate.v
 VERILOG_SOURCES += $(PWD)/not_gate.v
 VERILOG_SOURCES += $(PWD)/alu.v
+VERILOG_SOURCES += $(PWD)/full_adder.v
+VERILOG_SOURCES += $(PWD)/adder4.v
 
 # Name of the Python test file (without .py extension)
-MODULE = test
+MODULE = test_v1
 
 # Verilator specific flags to enable VCD waveform dumping
 EXTRA_ARGS += --trace --trace-structs
